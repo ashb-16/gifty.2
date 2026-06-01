@@ -1,0 +1,206 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Birthday Surprise</title>
+
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        font-family:
+          Trebuchet MS,
+          sans-serif;
+        background: linear-gradient(135deg, #ffdce9, #fff0f6, #fff8fb);
+        text-align: center;
+        color: #ff5e98;
+        transition: 0.8s;
+      }
+
+      .container {
+        padding-top: 70px;
+      }
+
+      #title {
+        font-size: 2.7rem;
+      }
+
+      .subtitle {
+        color: #d97ea9;
+      }
+
+      .box {
+        font-size: 115px;
+        cursor: pointer;
+        transition: 0.3s;
+        filter: drop-shadow(0 0 18px #ffb9d5);
+      }
+
+      .box:hover {
+        transform: scale(1.12) rotate(5deg);
+      }
+
+      .hidden {
+        position: absolute;
+        font-size: 45px;
+        display: none;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .hidden:hover {
+        transform: scale(1.25);
+      }
+
+      #msg {
+        font-weight: bold;
+        margin-top: 18px;
+        min-height: 40px;
+      }
+
+      #final {
+        display: none;
+        animation: fade 0.5s ease;
+        padding: 20px;
+        position: relative;
+        z-index: 5;
+      }
+
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: scale(0.88);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .sparkle {
+        position: absolute;
+        animation: float 7s linear infinite;
+        opacity: 0.8;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh);
+        }
+        100% {
+          transform: translateY(-120vh);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1 id="title">🎀 Mystery Birthday Box 🎀</h1>
+
+      <p class="subtitle">Something cute... something suspicious... 👀</p>
+
+      <div class="box" onclick="openBox()">🎁</div>
+
+      <p id="msg">Click the gift box to begin...</p>
+
+      <div id="final">
+        <h1 style="font-size: 3rem">✨ Happiest Birthday Tanvi 💗🌸</h1>
+
+        <h2>You unlocked your birthday surprise 🎀</h2>
+
+        <p
+          style="
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.8;
+            font-size: 1.1rem;
+          "
+        >
+          May your year be filled with happiness, chaotic fun, pretty memories,
+          good luck, laughter, and everything beautiful you deserve ✨
+        </p>
+      </div>
+    </div>
+
+    <div class="hidden" id="star" style="left: 15%; top: 22%">⭐</div>
+    <div class="hidden" id="heart" style="right: 18%; top: 35%">💗</div>
+    <div class="hidden" id="cake" style="left: 50%; bottom: 18%">🎂</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+    <script>
+      let count = 0;
+
+      function openBox() {
+        msg.innerHTML = "Three hidden objects appeared... find them 👀";
+
+        star.style.display = "block";
+        heart.style.display = "block";
+        cake.style.display = "block";
+      }
+
+      function collect(text) {
+        count++;
+
+        msg.innerHTML = text;
+
+        if (count === 3) {
+          document.querySelector(".box").style.display = "none";
+          document.querySelector(".subtitle").style.display = "none";
+          title.style.display = "none";
+          msg.style.display = "none";
+
+          document.body.style.background =
+            "linear-gradient(135deg,#ffe8f2,#fff4f9,#fffafd)";
+
+          final.style.display = "block";
+
+          /* MESSAGE APPEARS → IMMEDIATE CONFETTI BOOM */
+
+          CONFETTI_POP();
+        }
+      }
+
+      star.onclick = () => {
+        star.style.display = "none";
+        collect("⭐ Secret found...");
+      };
+
+      heart.onclick = () => {
+        heart.style.display = "none";
+        collect("💗 Secret found...");
+      };
+
+      cake.onclick = () => {
+        cake.style.display = "none";
+        collect("🎂 Secret found...");
+      };
+
+      function CONFETTI_POP() {
+        const colors = [
+          "#ffd6e8",
+          "#ffeaf4",
+          "#ffb8d6",
+          "#ffcfe2",
+          "#fff4f8",
+          "#ff9fc7",
+        ];
+
+        confetti({
+          particleCount: 100,
+          spread: 70,
+          origin: { x: 0.5, y: 0.45 },
+          colors,
+        });
+
+        confetti({
+          particleCount: 80,
+          spread: 110,
+          origin: { x: 0.5, y: 0.45 },
+          colors,
+        });
+      }
+    </script>
+  </body>
+</html>
